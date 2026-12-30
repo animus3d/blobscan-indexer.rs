@@ -85,6 +85,14 @@ requests per block. A missing receipt is tried up to five times, with a
 500-millisecond delay. A missing required field or an inconsistent receipt
 fails the block attempt. Failed transaction execution does not remove its fees.
 
+For an Ethereum mainnet backfill, test `EXECUTION_NODE_ENDPOINT` with
+`eth_getTransactionReceipt` for a blob transaction in the target range.
+For example, `0x0ff07f37baa7fa26bb7de3d3fc63002bf0acf3295bdab7f67c108c0d1a3bff15`
+should return `blockNumber` `0x1312d00` (20,000,000) and `status` `0x1`.
+A `null` result is a missing receipt, not a failed transaction. Even if the
+node returns the block, check receipt availability separately when comparing
+[Ethereum API providers on Chain.Love](https://github.com/Chain-Love/chain-love/blob/main/listings/specific-networks/ethereum/apis.csv).
+
 Deploy the Blobscan database migration and compatible ingestion API before
 this indexer version. Historical records can be updated with the monorepo's
 RPC backfill command without downloading blobs again.
